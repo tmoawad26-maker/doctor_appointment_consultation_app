@@ -7,6 +7,17 @@ import 'package:firebase_auth/firebase_auth.dart';
 class AuthRemoteDataSource {
   final FirebaseService firebaseService;
   AuthRemoteDataSource(this.firebaseService);
+
+  AuthenticatedUser? get currentUser {
+    final user = firebaseService.currentUser;
+    if (user == null) return null;
+    return AuthenticatedUser(
+      id: user.uid,
+      email: user.email ?? '',
+      displayName: user.displayName,
+    );
+  }
+
   Future<FirebaseResult<AuthenticatedUser>> signIn({
     required String email,
     required String password,
@@ -39,7 +50,11 @@ class AuthRemoteDataSource {
           return const FirebaseResult.failure(AppStrings.authMissingUser);
         }
         return FirebaseResult.success(
-          AuthenticatedUser(id: user.uid, email: user.email ?? ''),
+          AuthenticatedUser(
+            id: user.uid,
+            email: user.email ?? '',
+            displayName: user.displayName,
+          ),
         );
       },
       failure: FirebaseResult.failure,

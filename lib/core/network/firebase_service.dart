@@ -8,6 +8,8 @@ class FirebaseService {
 
   final FirebaseAuth _auth;
 
+  User? get currentUser => _auth.currentUser;
+
   Future<FirebaseResult<UserCredential>> register({
     required String email,
     required String password,
