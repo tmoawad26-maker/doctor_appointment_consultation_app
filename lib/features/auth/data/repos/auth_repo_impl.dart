@@ -8,6 +8,9 @@ class AuthRepoImpl implements AuthRepository {
   AuthRepoImpl(this.authRemoteDataSource);
 
   @override
+  AuthenticatedUser? get currentUser => authRemoteDataSource.currentUser;
+
+  @override
   Future<AuthResult<AuthenticatedUser>> signIn({
     required String email,
     required String password,

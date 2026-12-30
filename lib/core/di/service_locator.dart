@@ -2,6 +2,7 @@ import 'package:doctor_appointment_consultation_app/core/network/firebase_servic
 import 'package:doctor_appointment_consultation_app/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:doctor_appointment_consultation_app/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:doctor_appointment_consultation_app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:doctor_appointment_consultation_app/features/auth/domain/usecases/get_current_user_use_case.dart';
 import 'package:doctor_appointment_consultation_app/features/auth/domain/usecases/register_use_case.dart';
 import 'package:doctor_appointment_consultation_app/features/auth/domain/usecases/sign_in_use_case.dart';
 import 'package:doctor_appointment_consultation_app/features/auth/presentation/cubit/auth_cubit.dart';
@@ -20,6 +21,7 @@ Future<void> configureDependencies() async {
   );
 
   getIt.registerLazySingleton<AuthRepository>(() => AuthRepoImpl(getIt()));
+  getIt.registerLazySingleton(() => GetCurrentUserUseCase(getIt()));
   getIt.registerLazySingleton(() => SignInUseCase(getIt()));
   getIt.registerLazySingleton(() => RegisterUseCase(getIt()));
   getIt.registerFactory(

@@ -47,4 +47,24 @@ class AppStrings {
   static const String authFailed = 'auth_failed';
   static const String authUnexpectedFailure = 'auth_unexpected_failure';
   static const String authMissingUser = 'auth_missing_user';
+  static const String homeGreeting = 'home_greeting';
+  static const String guestDoctorName = 'guest_doctor_name';
+  static const String notifications = 'notifications';
+  static const String searchDoctor = 'search_doctor';
+  static const String voiceSearch = 'voice_search';
+  static const String medicalCenter = 'medical_center';
+  static const String medicalCenterDescription = 'medical_center_description';
+  static const String categories = 'categories';
+  static const String seeAll = 'see_all';
+  static const String dental = 'category_dental';
+  static const String therapist = 'category_therapist';
+  static const String surgery = 'category_surgery';
+  static const String cardiology = 'category_cardiology';
+  static const String allDoctors = 'all_doctors';
+  static const String doctorName = 'featured_doctor_name';
+  static const String doctorDescription = 'featured_doctor_description';
+  static const String bookDoctor = 'book_doctor';
+  static const String doctorRating = 'doctor_rating';
+  static const String addFavorite = 'add_favorite';
+  static const String removeFavorite = 'remove_favorite';
 }
