@@ -1,5 +1,5 @@
 import 'package:doctor_appointment_consultation_app/core/utils/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppStyles {
   static const TextStyle textStyle12Regular = TextStyle(

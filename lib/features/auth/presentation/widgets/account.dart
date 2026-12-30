@@ -2,7 +2,8 @@ import 'package:doctor_appointment_consultation_app/core/routing/routes.dart';
 import 'package:doctor_appointment_consultation_app/core/utils/app_colors.dart';
 import 'package:doctor_appointment_consultation_app/core/utils/app_strings.dart';
 import 'package:doctor_appointment_consultation_app/core/utils/app_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class AccountWidget extends StatelessWidget {
@@ -22,7 +23,7 @@ class AccountWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            prompt,
+            prompt.tr(),
             style: AppStyles.textStyle16Regular.copyWith(fontWeight: .w600),
           ),
           TextButton(
@@ -33,7 +34,7 @@ class AccountWidget extends StatelessWidget {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             child: Text(
-              existAccount,
+              existAccount.tr(),
               style: AppStyles.textStyle16Regular.copyWith(
                 fontWeight: .bold,
                 color: AppColors.primary,

@@ -1,7 +1,7 @@
 import 'package:doctor_appointment_consultation_app/core/utils/app_strings.dart';
 import 'package:doctor_appointment_consultation_app/core/utils/assets.dart';
 import 'package:doctor_appointment_consultation_app/features/home/presentation/screens/home_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:doctor_appointment_consultation_app/features/main/presentation/widgets/main_tab_screen.dart';
 

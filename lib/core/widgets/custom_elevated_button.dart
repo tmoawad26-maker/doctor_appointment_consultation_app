@@ -1,16 +1,21 @@
 import 'package:doctor_appointment_consultation_app/core/utils/app_colors.dart';
 import 'package:doctor_appointment_consultation_app/core/utils/app_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomElevatedButton extends StatelessWidget {
   const CustomElevatedButton({
     super.key,
     required this.textButton,
-    required this.onPressed, this.width, this.height,
+    required this.onPressed,
+    this.width,
+    this.height,
+    this.isLoading = false,
   });
   final String textButton;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final double? width, height;
+  final bool isLoading;
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
@@ -20,10 +25,20 @@ class CustomElevatedButton extends StatelessWidget {
         backgroundColor: AppColors.primary,
         minimumSize: Size(width ?? double.infinity, height ?? 60),
       ),
-      child: Text(
-        textButton,
-        style: AppStyles.textStyle20SemiBold.copyWith(color: AppColors.white),
-      ),
+      child: isLoading
+          ? SizedBox.square(
+              dimension: 24,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: AppColors.white,
+              ),
+            )
+          : Text(
+              textButton.tr(),
+              style: AppStyles.textStyle20SemiBold.copyWith(
+                color: AppColors.white,
+              ),
+            ),
     );
   }
 }

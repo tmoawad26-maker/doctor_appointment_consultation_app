@@ -1,12 +1,10 @@
 import 'package:doctor_appointment_consultation_app/core/utils/app_colors.dart';
 import 'package:doctor_appointment_consultation_app/core/utils/assets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class SignInWithSocialMedia extends StatelessWidget {
-  const SignInWithSocialMedia({
-    super.key,
-  });
+  const SignInWithSocialMedia({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,11 +32,7 @@ class SignInWithSocialMedia extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: AppColors.light),
           ),
-          child: Image.asset(
-            Assets.googlePngIc,
-            width: 32,
-            height: 32,
-          ),
+          child: Image.asset(Assets.googlePngIc, width: 32, height: 32),
         ),
       ],
     );

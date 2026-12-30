@@ -1,18 +1,18 @@
-import 'package:doctor_appointment_consultation_app/core/helpers/show_loading_dialog.dart';
 import 'package:doctor_appointment_consultation_app/core/helpers/show_snack_bar.dart';
 import 'package:doctor_appointment_consultation_app/core/routing/routes.dart';
 import 'package:doctor_appointment_consultation_app/core/utils/app_colors.dart';
 import 'package:doctor_appointment_consultation_app/core/utils/app_strings.dart';
 import 'package:doctor_appointment_consultation_app/core/utils/app_styles.dart';
 import 'package:doctor_appointment_consultation_app/core/widgets/custom_elevated_button.dart';
-import 'package:doctor_appointment_consultation_app/features/auth/data/models/app_user.dart';
-import 'package:doctor_appointment_consultation_app/features/auth/presentation/bloc/bloc/auth_bloc.dart';
+import 'package:doctor_appointment_consultation_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:doctor_appointment_consultation_app/features/auth/presentation/widgets/account.dart';
 import 'package:doctor_appointment_consultation_app/features/auth/presentation/widgets/form_validation.dart';
-import 'package:doctor_appointment_consultation_app/features/auth/presentation/widgets/form_validators.dart';
+import 'package:doctor_appointment_consultation_app/core/utils/form_validators.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:doctor_appointment_consultation_app/features/auth/presentation/widgets/header_widget.dart';
+import 'package:doctor_appointment_consultation_app/features/auth/presentation/widgets/password_form_field.dart';
 import 'package:doctor_appointment_consultation_app/features/auth/presentation/widgets/sign_in_with_social_media.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,48 +25,37 @@ class CustomSignUpBody extends StatefulWidget {
 
 class _CustomSignUpBodyState extends State<CustomSignUpBody> {
   final _formKey = GlobalKey<FormState>();
-  final _fullNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _mobilePhoneController = TextEditingController();
-  bool _isPasswordVisible = false;
-  bool _isLoadingDialogVisible = false;
 
   void _submit(BuildContext context) {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final user = AppUser(
+    if (!mounted) return;
+    context.read<AuthCubit>().register(
       email: _emailController.text.trim(),
       password: _passwordController.text,
     );
-    context.read<AuthBloc>().add(RegisterEvent(user));
   }
 
   @override
   void dispose() {
-    _fullNameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
-    _mobilePhoneController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<AuthBloc, AuthState>(
+    return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         switch (state) {
-          case AuthBlocInitial():
+          case AuthInitial():
             break;
           case AuthLoadingState():
-            if (!_isLoadingDialogVisible) {
-              _isLoadingDialogVisible = true;
-              showLoadingDialog(context);
-            }
+            break;
           case AuthSuccessState():
-            _dismissLoadingDialog(context);
             context.go(Routes.mainLayout);
           case AuthFailureState():
-            _dismissLoadingDialog(context);
             showSnackBar(context, state);
         }
       },
@@ -79,14 +68,6 @@ class _CustomSignUpBodyState extends State<CustomSignUpBody> {
               const HeaderWidget(title: AppStrings.createAccount),
               const SizedBox(height: 36),
               FormValidation(
-                label: AppStrings.fullName,
-                hintText: AppStrings.enterFullName,
-                controller: _fullNameController,
-                validator: FormValidators.fullName,
-                keyboardType: TextInputType.name,
-              ),
-              const SizedBox(height: 20),
-              FormValidation(
                 label: AppStrings.emailLabel,
                 hintText: AppStrings.enterYourEmail,
                 controller: _emailController,
@@ -94,48 +75,24 @@ class _CustomSignUpBodyState extends State<CustomSignUpBody> {
                 keyboardType: TextInputType.emailAddress,
               ),
               const SizedBox(height: 20),
-              FormValidation(
-                label: AppStrings.password,
-                hintText: AppStrings.enterPassword,
-                controller: _passwordController,
-                validator: FormValidators.password,
-                keyboardType: TextInputType.visiblePassword,
-                obscureText: !_isPasswordVisible,
-                suffixIcon: IconButton(
-                  onPressed: () => setState(
-                    () => _isPasswordVisible = !_isPasswordVisible,
-                  ),
-                  tooltip: _isPasswordVisible
-                      ? AppStrings.hidePassword
-                      : AppStrings.showPassword,
-                  icon: Icon(
-                    _isPasswordVisible
-                        ? Icons.visibility
-                        : Icons.visibility_off,
-                    color: AppColors.primary,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              FormValidation(
-                label: AppStrings.mobilePhone,
-                hintText: AppStrings.enterMobilePhone,
-                controller: _mobilePhoneController,
-                validator: FormValidators.mobilePhone,
-                keyboardType: TextInputType.phone,
-              ),
+              PasswordFormField(controller: _passwordController),
               const SizedBox(height: 36),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 26.4),
-                child: CustomElevatedButton(
-                  textButton: AppStrings.createAccount,
-                  onPressed: () => _submit(context),
+                child: BlocBuilder<AuthCubit, AuthState>(
+                  builder: (context, state) => CustomElevatedButton(
+                    textButton: AppStrings.createAccount,
+                    isLoading: state is AuthLoadingState,
+                    onPressed: state is AuthLoadingState
+                        ? null
+                        : () => _submit(context),
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
               Center(
                 child: Text(
-                  AppStrings.or,
+                  AppStrings.or.tr(),
                   style: AppStyles.textStyle22SemiBold.copyWith(
                     color: AppColors.grey,
                   ),
@@ -155,11 +112,5 @@ class _CustomSignUpBodyState extends State<CustomSignUpBody> {
         ),
       ),
     );
-  }
-
-  void _dismissLoadingDialog(BuildContext context) {
-    if (!_isLoadingDialogVisible) return;
-    _isLoadingDialogVisible = false;
-    hideLoadingDialog(context);
   }
 }
