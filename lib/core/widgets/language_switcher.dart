@@ -13,7 +13,12 @@ class LanguageSwitcher extends StatelessWidget {
 
     return PopupMenuButton<Locale>(
       tooltip: AppStrings.language.tr(),
-      onSelected: (locale) async => context.setLocale(locale),
+      initialValue: context.locale,
+      position: PopupMenuPosition.under,
+      onSelected: (locale) async {
+        if (locale.languageCode == context.locale.languageCode) return;
+        await context.setLocale(locale);
+      },
       itemBuilder: (context) => [
         PopupMenuItem(
           value: const Locale('en'),

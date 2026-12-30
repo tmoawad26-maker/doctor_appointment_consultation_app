@@ -24,6 +24,7 @@ class CustomFormField extends StatelessWidget {
       padding: const EdgeInsets.only(left: 25.07, right: 25.93),
       child: TextFormField(
         controller: controller,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         cursorColor: AppColors.primary,
         validator: validator,
         keyboardType: keyboardType,

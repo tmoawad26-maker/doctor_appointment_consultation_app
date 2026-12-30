@@ -13,7 +13,10 @@ class DoctorAppoinmentApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       locale: context.locale,
       supportedLocales: context.supportedLocales,
-      localizationsDelegates: context.localizationDelegates,
+      localizationsDelegates: [
+        ...context.localizationDelegates,
+        GlobalMaterialLocalizations.delegate,
+      ],
       routerConfig: AppRouter.createRouter,
     );
   }
